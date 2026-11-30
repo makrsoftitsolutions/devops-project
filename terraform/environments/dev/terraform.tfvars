@@ -160,7 +160,8 @@ service_bus_queue_name = "work-items"
 
 service_bus_local_auth_enabled = false
 
-service_bus_role_assignments = {}
+service_bus_role_assignments        = {}
+enable_service_bus_private_endpoint = false
 
 # ============================================================
 # MANAGEMENT VM

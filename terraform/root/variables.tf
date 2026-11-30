@@ -514,3 +514,8 @@ variable "deployment_principal_object_id" {
   type        = string
 }
 
+variable "enable_service_bus_private_endpoint" {
+  description = "Enable Private Endpoint for Azure Service Bus"
+  type        = bool
+  default     = false
+}

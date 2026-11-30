@@ -1010,8 +1010,13 @@ module "event_hubs_private_endpoint" {
   depends_on                     = [azurerm_private_dns_zone_virtual_network_link.messaging, azurerm_private_dns_zone_virtual_network_link.messaging_hub]
 }
 
+
 module "service_bus_private_endpoint" {
-  count  = var.enable_service_bus ? 1 : 0
+  count = (
+    var.enable_service_bus &&
+    var.enable_service_bus_private_endpoint
+  ) ? 1 : 0
+
   source = "../modules/private-endpoint"
 
   name                           = "pe-${var.project}-${var.environment}-servicebus"
@@ -1021,9 +1026,15 @@ module "service_bus_private_endpoint" {
   private_connection_resource_id = module.service_bus[0].namespace_id
   subresource_names              = ["namespace"]
   private_dns_zone_ids           = [azurerm_private_dns_zone.messaging[0].id]
-  tags                           = local.common_tags
-  depends_on                     = [azurerm_private_dns_zone_virtual_network_link.messaging, azurerm_private_dns_zone_virtual_network_link.messaging_hub]
+
+  tags = local.common_tags
+
+  depends_on = [
+    azurerm_private_dns_zone_virtual_network_link.messaging,
+    azurerm_private_dns_zone_virtual_network_link.messaging_hub
+  ]
 }
+
 
 locals {
   monitored_resource_ids = merge(
