@@ -37,7 +37,7 @@ spoke_subnets = {
 
 enable_log_analytics = true
 
-enable_application_insights = true
+enable_application_insights         = true
 application_insights_retention_days = 90
 
 enable_azure_monitor_private_link = false
@@ -81,9 +81,9 @@ enable_aks_acr_pull = true
 
 deployment_principal_object_id = "33bf4292-01a6-45ef-a0be-8ce660ae9b53"
 
-aks_user_node_pool_name     = "usernodepl1"
-enable_aks_user_node_pool   = true
-aks_user_node_pool_vm_size  = "Standard_D2as_v7"
+aks_user_node_pool_name      = "usernodepl1"
+enable_aks_user_node_pool    = true
+aks_user_node_pool_vm_size   = "Standard_D2as_v7"
 aks_user_node_pool_min_count = 1
 aks_user_node_pool_max_count = 1
 
@@ -108,9 +108,9 @@ key_vault_name = "kv-makrsoft-dev-002"
 enable_postgres_flexible_server = false
 
 postgres_flexible_server_name = null
-postgres_version             = "16"
-postgres_admin_username      = "pgadminuser"
-postgres_database_name       = "appdb"
+postgres_version              = "16"
+postgres_admin_username       = "pgadminuser"
+postgres_database_name        = "appdb"
 
 postgres_sku_name              = "B_Standard_B1ms"
 postgres_storage_mb            = 32768
@@ -136,11 +136,11 @@ enable_event_hubs = true
 
 event_hubs_namespace_name = "eh-makrsoft-dev"
 
-event_hubs_sku     = "Standard"
+event_hubs_sku      = "Standard"
 event_hubs_capacity = 1
 
 event_hub_name              = "events"
-event_hub_partition_count  = 2
+event_hub_partition_count   = 2
 event_hub_message_retention = 1
 
 event_hubs_local_authentication_enabled = false
