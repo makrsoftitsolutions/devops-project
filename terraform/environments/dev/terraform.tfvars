@@ -22,7 +22,7 @@ spoke_subnets = {
   snet-postgres   = { address_prefixes = ["10.1.8.0/24"] }
 }
 
-enable_log_analytics                    = false
+enable_log_analytics                    = true
 enable_firewall                         = false
 enable_firewall_management_ip           = false
 enable_workload_firewall_default_route  = false
@@ -42,10 +42,10 @@ enable_aks_acr_pull                     = true
 deployment_principal_object_id          = "33bf4292-01a6-45ef-a0be-8ce660ae9b53"
 enable_key_vault                        = true
 enable_postgres_flexible_server         = false
-enable_storage_account                  = false
-enable_event_hubs                       = false
-enable_service_bus                      = false
-enable_application_insights             = false
+enable_storage_account                  = true
+enable_event_hubs                       = true
+enable_service_bus                      = true
+enable_application_insights             = true
 enable_azure_monitor_private_link       = false
 postgres_flexible_server_name           = null
 postgres_version                        = "16"
