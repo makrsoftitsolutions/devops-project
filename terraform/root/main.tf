@@ -1156,7 +1156,12 @@ output "event_hubs_private_endpoint_ip" {
 }
 
 output "service_bus_private_endpoint_ip" {
-  value = var.enable_service_bus ? module.service_bus_private_endpoint[0].private_ip_addresses : null
+  description = "Private IP addresses of the Service Bus Private Endpoint"
+
+  value = try(
+    module.service_bus_private_endpoint[0].private_ip_addresses,
+    null
+  )
 }
 
 output "azure_monitor_private_endpoint_ip" {
